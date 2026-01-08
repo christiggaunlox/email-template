@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        creato: ['Creato', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @font-face {
+            font-family: 'Creato Display';
+            src: url('CreatoDisplay-SemiBold.woff2');
+            font-weight: 300;
+        }
+
+        @font-face {
+            font-family: 'Creato Display';
+            src: url('CreatoDisplay-Bold.woff2');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Creato Display';
+            src: url('CreatoDisplay-ExtraBold.woff2');
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-creato antialiased leading-relaxed">
+
+    <div class="max-w-[700px] mx-auto bg-white shadow-2xl overflow-hidden min-h-screen">
+
+        <header class="flex flex-row justify-between items-center p-4 md:p-8 border-b border-gray-100 gap-2">
+            <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/header/UnloxLogo.svg"
+                alt="UnloxLogo" class="h-6 md:h-8 w-auto">
+            <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/header/PrepfreeLogo.svg"
+                alt="PrepfreeLogo" class="h-6 md:h-8 w-auto">
+            <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/header/SchoolLogo.svg"
+                alt="SchoolLogo" class="h-6 md:h-8 w-auto">
+        </header>
+
+        <div class="bg-gradient-to-b from-[#012925] to-[#038F81] text-white p-4 pt-10 text-center">
+            <h1 class="text-2xl md:text-3xl font-medium mb-2">Your Official PrepFree Login Credentials</h1>
+            <p class="text-sm mb-6 pt-2 mx-auto">
+                Issued under the UNLOX × Dayananda Sagar Business School Partnership
+            </p>
+            <p class="px-2 md:px-8 pb-10 text-md md:text-lg">
+                This is becoming the email welcome Pack of <span class="font-bold">UNLOX</span> in official
+                partnership with <span class="font-bold">Dayananda Sagar Business School Partnership.</span>
+            </p>
+
+            <div class="bg-white text-gray-800 rounded-xl p-6 mx-0 md:mx-4 text-left mb-8 shadow-lg">
+                <h2 class="text-xl font-medium">Your Login Details</h2>
+
+                <div class="mt-3">
+                    <p>Login URL</p>
+                    <a href="#"
+                        class="text-[#006666] underline hover:text-blue-700 text-sm font-medium inline-block mb-5">
+                        Student Prepfree
+                    </a>
+                </div>
+
+                <div class="mb-4">
+                    <span class="block font-medium mb-1">Email</span>
+                    <div class="bg-[#F8F8F8] border border-gray-200 p-3 rounded-md text-sm break-all">
+                        Student-Username
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <span class="block font-medium mb-1">Password</span>
+                    <div class="bg-[#F8F8F8] border border-gray-200 p-3 rounded-md text-sm">
+                        Student-Password
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-md md:text-lg px-2 md:px-8 opacity-90 m-0 leading-snug font-normal">
+                As part of this collaboration, you have now gotten <span class="font-bold">preloaded access to
+                    PrepFree — UNLOX's intelligent
+                    personality and credential sharpener platform,</span> making every final student complete.
+            </p>
+        </div>
+
+        <div class="bg-[#EDFFF2] p-5 md:px-10 flex flex-wrap justify-center md:justify-between items-start gap-4">
+            <div
+                class="text-center flex flex-col items-center flex-1 min-w-[120px] basis-[45%] md:basis-auto mb-4 md:mb-0">
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/tick.svg" alt="tick"
+                    class="mb-1">
+                <span class="text-md leading-tight block">
+                    Complete Hand<br>on ecosystem
+                </span>
+            </div>
+            <div
+                class="text-center flex flex-col items-center flex-1 min-w-[120px] basis-[45%] md:basis-auto mb-4 md:mb-0">
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/tick.svg" alt="tick"
+                    class="mb-1">
+                <span class="text-md leading-tight block">
+                    Realistic Ai Powered <br> Mock Interviews </span>
+            </div>
+            <div
+                class="text-center flex flex-col items-center flex-1 min-w-[120px] basis-[45%] md:basis-auto mb-4 md:mb-0">
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/tick.svg" alt="tick"
+                    class="mb-1">
+                <span class="text-md leading-tight block">
+                    Intelligence <br> Resume Building </span>
+            </div>
+            <div
+                class="text-center flex flex-col items-center flex-1 min-w-[120px] basis-[45%] md:basis-auto mb-4 md:mb-0">
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/tick.svg" alt="tick"
+                    class="mb-1">
+                <span class="text-md leading-tight block">
+                    Intregated jobs & <br> Internship </span>
+            </div>
+
+        </div>
+
+        <div class="w-full h-[200px] md:h-[250px] bg-gray-300 overflow-hidden">
+            <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/img1.png" alt=""
+                class="w-full h-full object-cover">
+        </div>
+
+
+        <div class="p-6 md:p-8 text-center text-md md:text-lg text-gray-600 leading-relaxed">
+            Along with access to <span class="text-black">PrepFree,</span> students will also receive
+            scholarship-enabled access to <span class="text-black">UNLOX Job Bridge
+                Programs (JBPs) —</span> structured pathways that combine skill preparation, mentorship, and
+            internship-to-job
+            readiness aligned with industry expectations.
+        </div>
+
+        <div class="text-center text-3xl mb-8 mt-3">What You Receive?</div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-5 md:px-10 pb-10">
+
+            <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center">
+                <div class="shrink-0 mr-4 md:mr-0">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/recieve/img1.svg"
+                        class="w-16 h-16 md:w-20 md:h-20 bg-[#e0f2f1] rounded-full md:mx-auto mb-0 md:mb-3 flex items-center justify-center text-unlox-dark text-xs">
+                    </img>
+                </div>
+                <div>
+                    <h3 class="text-lg text-gray-900 mb-1 md:mb-2font-normal">Industry Aligned Upskilling
+                    </h3>
+                    <p class="text-sm opacity-80 leading-relaxed">Learn only what companies are hiring for, not outdated
+                        syllabus skill.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center">
+                <div class="shrink-0 mr-4 md:mr-0">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/recieve/img2.svg"
+                        class="w-16 h-16 md:w-20 md:h-20 bg-[#e0f2f1] rounded-full md:mx-auto mb-0 md:mb-3 flex items-center justify-center text-unlox-dark text-xs">
+                    </img>
+                </div>
+                <div>
+                    <h3 class="text-lg text-gray-900 mb-1 md:mb-2 font-normal">Premium Software Access</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">Hands on exposure to tools actually valid inside
+                        companies.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center">
+                <div class="shrink-0 mr-4 md:mr-0">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/recieve/img3.svg"
+                        class="w-16 h-16 md:w-20 md:h-20 bg-[#e0f2f1] rounded-full md:mx-auto mb-0 md:mb-3 flex items-center justify-center text-unlox-dark text-xs">
+                    </img>
+                </div>
+                <div>
+                    <h3 class="text-lg text-gray-900 mb-1 md:mb-2 font-normal">24/7 Dedicated mentor
+                        support</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">No Confusion no guessing real mentor guide every step.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center">
+                <div class="shrink-0 mr-4 md:mr-0">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/recieve/img4.svg"
+                        class="w-16 h-16 md:w-20 md:h-20 bg-[#e0f2f1] rounded-full md:mx-auto mb-0 md:mb-3 flex items-center justify-center text-unlox-dark text-xs">
+                    </img>
+                </div>
+                <div>
+                    <h3 class="text-lg text-gray-900 mb-1 md:mb-2 font-normal">Distraction free learning
+                        device</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">A dedicated tablet for focused execution (no reels, no
+                        chaos).</p>
+                </div>
+            </div>
+
+            <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center">
+                <div class="shrink-0 mr-4 md:mr-0">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/recieve/img5.svg"
+                        class="w-16 h-16 md:w-20 md:h-20 bg-[#e0f2f1] rounded-full md:mx-auto mb-0 md:mb-3 flex items-center justify-center text-unlox-dark text-xs">
+                    </img>
+                </div>
+                <div>
+                    <h3 class="text-lg text-gray-900 mb-1 md:mb-2 font-normal">Personalised Progress
+                        tracking</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">Your learning performance and readiness tracked.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center">
+                <div class="shrink-0 mr-4 md:mr-0">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/recieve/img6.svg"
+                        class="w-16 h-16 md:w-20 md:h-20 bg-[#e0f2f1] rounded-full md:mx-auto mb-0 md:mb-3 flex items-center justify-center text-unlox-dark text-xs">
+                    </img>
+                </div>
+                <div>
+                    <h3 class="text-lg text-gray-900 mb-1 md:mb-2 font-normal">End to end placement support
+                    </h3>
+                    <p class="text-sm opacity-80 leading-relaxed">From resume to interview to offer letter you are not
+                        alone.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#FAFAFA] py-4 px-6 text-left text-md leading-relaxed text-gray-600">
+            <span class="text-black">47,000+ students</span> have already used <span class="text-black">UNLOX</span>
+            platforms for job placements and career prep. This changes your
+            preparation game entirely.
+        </div>
+
+        <div class="p-5 md:p-10">
+            <h2 class="text-center mb-8 md:mb-10 text-2xl md:text-3xl text-gray-900 leading-snug">
+                Your Degree Alone Isn't Enough Anymore.<br>Skills + Exposure Are.
+            </h2>
+
+            <div
+                class="flex flex-col md:flex-row-reverse items-center gap-0 md:gap-8 mb-8 md:mb-10 rounded-2xl border-2 border-gray-200 overflow-hidden md:shadow-none md:border-none md:rounded-none md:overflow-visible">
+
+                <div class="w-full h-56 md:flex-1 md:h-[150px] bg-gray-200">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/skill/img1.png"
+                        class="w-full h-full object-cover" />
+                </div>
+
+                <div class="flex-1 p-6 md:p-0 bg-white md:bg-transparent text-left">
+                    <h4 class="text-lg mb-2">1. Your Dedicated Learning Tablet</h4>
+                    <p class="text-md text-gray-500 md:ml-5 mb-3">Everything you need — learning, tools, tracking — on
+                        one focused device.</p>
+                    <a href="#" class="text-md md:ml-5 text-blue-600 hover:underline font-medium">See How it works</a>
+                </div>
+            </div>
+
+            <hr class="hidden md:block h-[2px] border-black my-6" />
+
+            <div
+                class="flex flex-col md:flex-row items-center gap-0 md:gap-8 mb-8 md:mb-10 rounded-2xl border-2 border-gray-200 overflow-hidden md:shadow-none md:border-none md:rounded-none md:overflow-visible">
+
+                <div class="w-full h-56 md:flex-1 md:h-[150px] bg-gray-200">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/skill/img2.png"
+                        class="w-full h-full object-cover" />
+                </div>
+
+                <div class="flex-1 p-6 md:p-0 bg-white md:bg-transparent text-left">
+                    <h4 class="text-lg mb-2">2. Premium Job Bridge Programs</h4>
+                    <p class="text-md text-gray-500 md:ml-5 mb-3">Skill tracks designed with industry partners — not
+                        generic certifications.</p>
+                    <a href="#" class="text-md md:ml-5 text-blue-600 hover:underline font-medium">Explore Job Bridge
+                        Paths</a>
+                </div>
+            </div>
+
+            <hr class="hidden md:block h-[2px] border-black my-6" />
+
+            <div
+                class="flex flex-col md:flex-row-reverse items-center gap-0 md:gap-8 rounded-2xl border-2 border-gray-200 overflow-hidden md:shadow-none md:border-none md:rounded-none md:overflow-visible mb-8 md:mb-0">
+
+                <div class="w-full h-56 md:flex-1 md:h-[150px] bg-gray-200">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/skill/img3.jpg"
+                        class="w-full h-full object-cover" />
+                </div>
+
+                <div class="flex-1 p-6 md:p-0 bg-white md:bg-transparent text-left">
+                    <h4 class="text-lg mb-2">3. Talk to Industry Experts</h4>
+                    <p class="text-md text-gray-500 md:ml-5 mb-3">Clear your doubts about careers, roles, salaries, and
+                        hiring reality.</p>
+                    <a href="#" class="text-md md:ml-5 text-blue-600 hover:underline font-medium">Speak to a Career
+                        Expert</a>
+                </div>
+            </div>
+
+            <hr class="hidden md:block h-[2px] border-black mt-6" />
+
+        </div>
+
+        <div class="bg-gradient-to-r from-[50%] from-[#EDFFF2] to-white p-6 md:p-10 text-center">
+            <h2 class="text-2xl md:text-3xl mb-2">Your Career Acceleration Starts Here.</h2>
+            <p class="text-md md:text-lg opacity-80 mb-6">
+                Limited scholarship access is open for Dayananda Sagar Business School students who activate their
+                PrepFree credential.
+            </p>
+            <a href="#"
+                class="inline-block bg-[#006666] text-white py-3 px-4 rounded-xl text-lg hover:bg-teal-900 transition-colors">
+                Get a call back
+            </a>
+            <div class="text-md opacity-60 mt-4">Talk to our placement team and ask real questions.</div>
+        </div>
+
+        <div class="py-8 px-0 md:p-10 text-center">
+            <h4 class="text-3xl mb-5">Trusted by</h4>
+            <div class="flex justify-center gap-2 md:gap-5 flex-wrap">
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/company/nasscom.svg"
+                    class="w-[80px] md:w-[140px] h-[40px] md:h-[60px] bg-white flex items-center justify-center" />
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/company/dpiit.svg"
+                    class="w-[80px] md:w-[140px] h-[40px] md:h-[60px] bg-white flex items-center justify-center" />
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/company/VTU.svg"
+                    class="w-[80px] md:w-[140px] h-[40px] md:h-[60px] bg-white flex items-center justify-center" />
+                <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/company/TASK.svg"
+                    class="w-[80px] md:w-[140px] h-[40px] md:h-[60px] bg-white flex items-center justify-center" />
+
+
+            </div>
+        </div>
+
+        <footer class="p-8 md:p-10 bg-[#FAFAFA] flex flex-row md:flex-row justify-between items-center gap-4">
+            <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/header/UnloxLogo.svg"
+                alt="UnloxLogo" class="h-4 md:h-8 w-auto">
+            <div class="flex gap-4 md:gap-6">
+                <a href="#">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/social-icons/facebook.svg"
+                        class="w-4 h-4 md:w-6 md:h-6 hover:cursor-pointer"></img>
+                </a>
+                <a href="#">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/social-icons/X.svg"
+                        class="w-4 h-4 md:w-6 md:h-6 hover:cursor-pointer"></img>
+                </a>
+                <a href="#">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/social-icons/instagram.png"
+                        class="w-4 h-4 md:w-6 md:h-6 hover:cursor-pointer"></img>
+                </a>
+                <a href="#">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/social-icons/linkedin.svg"
+                        class="w-4 h-4 md:w-6 md:h-6 hover:cursor-pointer"></img>
+                </a>
+                <a href="#">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/social-icons/youtube.svg"
+                        class="w-4 h-4 md:w-6 md:h-6 hover:cursor-pointer"></img>
+                </a>
+                <a href="#">
+                    <img src="https://unlox-prepfree.s3.ap-south-1.amazonaws.com/email-template/images/social-icons/pinterest.svg"
+                        class="w-4 h-4 md:w-6 md:h-6 hover:cursor-pointer"></img>
+                </a>
+            </div>
+        </footer>
+
+        <div class="text-center text-sm md:text-md opacity-70 px-5 pb-5 bg-[#FAFAFA] underline">
+            Copyright issued by RVOQUIX LEARNING PVT. LTD.
+        </div>
+
+    </div>
+</body>
+
+</html>
