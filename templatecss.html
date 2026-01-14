@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlox Welcome</title>
+
+    <style>
+        /* --- Fonts --- */
+        @font-face {
+            font-family: 'Creato Display';
+            src: url('CreatoDisplay-SemiBold.woff2');
+            font-weight: 300;
+        }
+
+        @font-face {
+            font-family: 'Creato Display';
+            src: url('CreatoDisplay-Bold.woff2');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'Creato Display';
+            src: url('CreatoDisplay-ExtraBold.woff2');
+            font-weight: 500;
+        }
+
+        /* --- Resets & Base Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f4f6;
+            /* bg-gray-100 */
+            color: #1f2937;
+            /* text-gray-800 */
+            font-family: 'Creato Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.625;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* --- Layout --- */
+        .email-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #f3f4f6;
+            gap: 8px;
+        }
+
+        .header img {
+            height: 24px;
+            width: auto;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            /* Fallback color first */
+            background-color: #012925;
+            /* Gradient */
+            background: linear-gradient(to bottom, #012925, #038F81);
+            color: #ffffff;
+            padding: 40px 16px 16px 16px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin: 0 0 8px 0;
+        }
+
+        .hero p {
+            margin: 0 0 24px 0;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            padding: 0 8px 40px 8px;
+        }
+
+        /* --- Login Box --- */
+        .login-box {
+            background-color: #ffffff;
+            color: #1f2937;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 0 0 32px 0;
+            text-align: left;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-box h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-top: 0;
+        }
+
+        .login-field {
+            margin-bottom: 16px;
+        }
+
+        .login-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .login-value {
+            background-color: #F8F8F8;
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            word-break: break-all;
+        }
+
+        .btn-link {
+            color: #006666;
+            text-decoration: underline;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* --- Ticks Section (Green Light) --- */
+        .ticks-section {
+            background-color: #EDFFF2;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .tick-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 120px;
+            flex-basis: 45%;
+            /* Mobile: 2 per row */
+            margin-bottom: 16px;
+        }
+
+        .tick-item span {
+            font-size: 16px;
+            line-height: 1.2;
+            display: block;
+        }
+
+        /* --- Images & Content --- */
+        .hero-image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #d1d5db;
+            overflow: hidden;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-text {
+            padding: 24px;
+            text-align: center;
+            font-size: 16px;
+            color: #4b5563;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 32px;
+            margin-left: 50px;
+            margin-top: 12px;
+            color: #111827;
+        }
+
+        /* --- Grid Features --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Mobile: 1 col */
+            gap: 32px;
+            padding: 0 20px 40px 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            margin-right: 16px;
+            width: 64px;
+            height: 64px;
+            background-color: #e0f2f1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-content h3 {
+            font-size: 18px;
+            margin: 0 0 4px 0;
+            font-weight: 400;
+            color: #111827;
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        /* --- Social Proof --- */
+        .social-proof {
+            background-color: #FAFAFA;
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 16px;
+            color: #4b5563;
+        }
+
+        /* --- Skills / Card Section --- */
+        .skills-container {
+            padding: 20px;
+        }
+
+        .skills-card {
+            display: flex;
+            flex-direction: column;
+            /* Mobile: Col */
+            gap: 0;
+            margin-bottom: 32px;
+            border-radius: 16px;
+            border: 2px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .skills-img {
+            width: 100%;
+            height: 224px;
+            background-color: #e5e7eb;
+        }
+
+        .skills-content {
+            flex: 1;
+            padding: 24px;
+            background-color: #ffffff;
+            text-align: left;
+        }
+
+        .skills-content h4 {
+            font-size: 18px;
+            margin: 0 0 8px 0;
+        }
+
+        .skills-content p {
+            color: #6b7280;
+            margin: 0 0 12px 0;
+        }
+
+        .skills-content a {
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        .separator {
+            display: none;
+            /* Hidden on mobile */
+            height: 2px;
+            border-top: 1px solid #000;
+            margin: 24px 0;
+        }
+
+        /* --- CTA Footer --- */
+        .cta-section {
+            background: linear-gradient(to right, #EDFFF2 50%, #ffffff);
+            padding: 24px;
+            text-align: center;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #006666;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .logo-cloud {
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        .logo-cloud h4 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .logo-flex {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .logo-item {
+            width: 80px;
+            height: 40px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            padding: 32px;
+            background-color: #FAFAFA;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.7;
+            padding: 20px;
+            background-color: #FAFAFA;
+            text-decoration: underline;
+        }
+
+        @media screen and (min-width: 768px) {
+            .header {
+                padding: 32px;
+            }
+
+            .header img {
+                height: 32px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+                padding-left: 32px;
+                padding-right: 32px;
+            }
+
+            .login-box {
+                margin-left: 16px;
+                margin-right: 16px;
+            }
+
+            .ticks-section {
+                padding: 20px 40px;
+                justify-content: space-between;
+            }
+
+            .tick-item {
+                flex-basis: auto;
+                margin-bottom: 0;
+            }
+
+            .hero-image-container {
+                height: 250px;
+            }
+
+            .info-text {
+                font-size: 18px;
+                padding: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+                padding-bottom: 40px;
+            }
+
+            .feature-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .feature-icon {
+                margin-right: 0;
+                margin-bottom: 12px;
+                width: 80px;
+                height: 80px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .skills-container {
+                padding: 40px;
+            }
+
+            .skills-card {
+                flex-direction: row;
+                align-items: center;
+                gap: 32px;
+                margin-bottom: 40px;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .skills-card.reverse {
+                flex-direction: row-reverse;
+            }
+
+            .skills-img {
+                flex: 1;
+                height: 150px;
+            }
+
+            .skills-content {
+                background: transparent;
+                padding: 0;
+            }
+
+            .skills-content p,
+            .skills-content a {
+                margin-left: 20px;
+            }
+
+            .separator {
+                display: block;
+            }
+
+            .cta-section {
+                padding: 40px;
+            }
+
+            .logo-item {
+                width: 140px;
+                height: 60px;
+            }
+
+            .logo-flex {
+                gap: 20px;
+            }
+
+            .footer img {
+                height: 32px;
+            }
+
+            .social-icons img {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="email-container">
+
+        <header class="header">
+            <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/header/UnloxLogo.png"
+                alt="UnloxLogo">
+            <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/header/PrepfreeLogo.png"
+                alt="PrepfreeLogo">
+            <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/header/SchoolLogo.png"
+                alt="SchoolLogo">
+        </header>
+
+        <div class="hero">
+            <h1>Your Official PrepFree Login Credentials</h1>
+            <p style="font-size: 14px; margin-bottom: 24px;">
+                Issued under the UNLOX × Dayananda Sagar Business School Partnership
+            </p>
+            <p class="hero-subtitle">
+                This is becoming the email welcome Pack of <span style="font-weight: bold;">UNLOX</span> in official
+                partnership with <span style="font-weight: bold;">Dayananda Sagar Business School Partnership.</span>
+            </p>
+
+            <div class="login-box">
+                <h2>Your Login Details</h2>
+
+                <div style="margin-top: 12px;">
+                    <p style="margin:0 0 4px 0;">Login URL</p>
+                    <a href="#" class="btn-link">Student Prepfree</a>
+                </div>
+
+                <div class="login-field">
+                    <span class="login-label">Email</span>
+                    <div class="login-value">Student-Username</div>
+                </div>
+
+                <div class="login-field">
+                    <span class="login-label">Password</span>
+                    <div class="login-value">Student-Password</div>
+                </div>
+            </div>
+
+            <p style="font-size: 16px; opacity: 0.9; line-height: 1.4; padding: 0 8px;">
+                As part of this collaboration, you have now gotten <span style="font-weight: bold;">preloaded access to
+                    PrepFree — UNLOX's intelligent personality and credential sharpener platform,</span> making every
+                final student complete.
+            </p>
+        </div>
+
+        <div class="ticks-section">
+            <div class="tick-item">
+                <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/tick.png"
+                    alt="tick" style="margin-bottom: 4px;">
+                <span>Complete Hand<br>on ecosystem</span>
+            </div>
+            <div class="tick-item">
+                <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/tick.png"
+                    alt="tick" style="margin-bottom: 4px;">
+                <span>Realistic Ai Powered <br> Mock Interviews</span>
+            </div>
+            <div class="tick-item">
+                <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/tick.png"
+                    alt="tick" style="margin-bottom: 4px;">
+                <span>Intelligence <br> Resume Building</span>
+            </div>
+            <div class="tick-item">
+                <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/tick.png"
+                    alt="tick" style="margin-bottom: 4px;">
+                <span>Intregated jobs & <br> Internship</span>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/img1.png" alt="">
+        </div>
+
+        <div class="info-text">
+            Along with access to <span style="color: black; font-weight: bold;">PrepFree,</span> students will also
+            receive
+            scholarship-enabled access to <span style="color: black; font-weight: bold;">UNLOX Job Bridge Programs
+                (JBPs) —</span> structured pathways that combine skill preparation, mentorship, and internship-to-job
+            readiness aligned with industry expectations.
+        </div>
+
+        <div class="section-title">What You Receive?</div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/recieve/img1.png"
+                        alt="icon" style="width: full;">
+                </div>
+                <div class="feature-content">
+                    <h3>Industry Aligned Upskilling</h3>
+                    <p>Learn only what companies are hiring for, not outdated syllabus skill.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/recieve/img2.png"
+                        alt="icon" style="width: full;">
+                </div>
+                <div class="feature-content">
+                    <h3>Premium Software Access</h3>
+                    <p>Hands on exposure to tools actually valid inside companies.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/recieve/img3.png"
+                        alt="icon" style="width: full;">
+                </div>
+                <div class="feature-content">
+                    <h3>24/7 Dedicated mentor support</h3>
+                    <p>No Confusion no guessing real mentor guide every step.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/recieve/img4.png"
+                        alt="icon" style="width: full;">
+                </div>
+                <div class="feature-content">
+                    <h3>Distraction free learning device</h3>
+                    <p>A dedicated tablet for focused execution (no reels, no chaos).</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/recieve/img5.png"
+                        alt="icon" style="width: full;">
+                </div>
+                <div class="feature-content">
+                    <h3>Personalised Progress tracking</h3>
+                    <p>Your learning performance and readiness tracked.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/recieve/img6.png"
+                        alt="icon" style="width: full;">
+                </div>
+                <div class="feature-content">
+                    <h3>End to end placement support</h3>
+                    <p>From resume to interview to offer letter you are not alone.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-proof">
+            <span style="color: black; font-weight: bold;">47,000+ students</span> have already used <span
+                style="color: black; font-weight: bold;">UNLOX</span> platforms for job placements and career prep. This
+            changes your preparation game entirely.
+        </div>
+
+        <div class="skills-container">
+            <h2 class="section-title" style="line-height: 1.3;">
+                Your Degree Alone Isn't Enough Anymore.<br>Skills + Exposure Are.
+            </h2>
+
+            <div class="skills-card reverse">
+                <div class="skills-img">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/skill/img1.png"
+                        style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <div class="skills-content">
+                    <h4>1. Your Dedicated Learning Tablet</h4>
+                    <p>Everything you need — learning, tools, tracking — on one focused device.</p>
+                    <a href="#">See How it works</a>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="skills-card">
+                <div class="skills-img">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/skill/img2.png"
+                        style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <div class="skills-content">
+                    <h4>2. Premium Job Bridge Programs</h4>
+                    <p>Skill tracks designed with industry partners — not generic certifications.</p>
+                    <a href="#">Explore Job Bridge Paths</a>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="skills-card reverse">
+                <div class="skills-img">
+                    <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/skill/img3.jpg"
+                        style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <div class="skills-content">
+                    <h4>3. Talk to Industry Experts</h4>
+                    <p>Clear your doubts about careers, roles, salaries, and hiring reality.</p>
+                    <a href="#">Speak to a Career Expert</a>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+        </div>
+
+        <div class="cta-section">
+            <h2 style="font-size: 24px; margin-bottom: 8px;">Your Career Acceleration Starts Here.</h2>
+            <p style="opacity: 0.8; margin-bottom: 24px;">
+                Limited scholarship access is open for Dayananda Sagar Business School students who activate their
+                PrepFree credential.
+            </p>
+            <a href="#" class="cta-btn">Get a call back</a>
+            <div style="font-size: 14px; opacity: 0.6; margin-top: 16px;">Talk to our placement team and ask real
+                questions.</div>
+        </div>
+
+        <div class="logo-cloud">
+            <h4 style="margin: 0 0 20px 0;">Trusted by</h4>
+            <div class="logo-flex">
+                <div class="logo-item"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/company/nasscom.png"
+                        style="max-height: 80%; max-width: 80%;"></div>
+                <div class="logo-item"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/company/dpiit.png"
+                        style="max-height: 80%; max-width: 80%;"></div>
+                <div class="logo-item"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/company/VTU.png"
+                        style="max-height: 80%; max-width: 80%;"></div>
+                <div class="logo-item"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/company/TASK.png"
+                        style="max-height: 80%; max-width: 80%;"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <img src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/header/UnloxLogo.png"
+                alt="UnloxLogo">
+            <div class="social-icons">
+                <a href="#"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/social-icons/facebook.png"
+                        alt="FB"></a>
+                <a href="#"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/social-icons/X.png"
+                        alt="X"></a>
+                <a href="#"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/social-icons/instagram.png"
+                        alt="Insta"></a>
+                <a href="#"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/social-icons/linkedin.png"
+                        alt="In"></a>
+                <a href="#"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/social-icons/youtube.png"
+                        alt="In"></a>
+                <a href="#"><img
+                        src="https://prepfree-unlox.s3.ap-south-1.amazonaws.com/utils/email-template/images/social-icons/pinterest.png"
+                        alt="In"></a>
+            </div>
+        </footer>
+
+        <div class="copyright">
+            Copyright issued by RVOQUIX LEARNING PVT. LTD.
+        </div>
+
+    </div>
+</body>
+
+</html>
